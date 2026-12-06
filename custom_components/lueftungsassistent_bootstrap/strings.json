@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lüftungsassistent installieren",
+        "description": "Dieses Bootstrap installiert die private Lüftungsassistent-Integration aus {repository}.\n\nDafür wird ein GitHub-Token benötigt, der genau dieses Repository lesen darf ({permission}). Schreibrechte sind nicht erforderlich und sollen nicht vergeben werden.\n\nOhne gültige Berechtigung wird nichts heruntergeladen und nichts installiert. Der Token wird niemals protokolliert, exportiert oder in Fehlermeldungen angezeigt.",
+        "data": {
+          "github_token": "GitHub-Token",
+          "channel": "Updatekanal"
+        }
+      },
+      "confirm": {
+        "title": "Installation bestätigen",
+        "description": "Vorhanden: {old}. Ziel: {new}. Bestehende Einstellungen und Entitäten bleiben erhalten."
+      },
+      "reconfigure": {
+        "title": "Updatezugang erneuern",
+        "description": "Neuen Lesetoken für {repository} eingeben. Dabei wird nichts neu installiert.",
+        "data": {
+          "github_token": "GitHub-Token",
+          "channel": "Updatekanal"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "GitHub ist nicht erreichbar. Es handelt sich um ein Netzwerkproblem, nicht um ein Berechtigungsproblem.",
+      "invalid_auth": "Der Token wurde abgelehnt. Er ist ungültig, abgelaufen oder widerrufen.",
+      "no_repository_access": "Der Token ist gültig, hat aber keine Leseberechtigung für dieses private Repository. Damit ist keine Installation möglich.",
+      "rate_limit": "Das GitHub-Anfragekontingent ist erschöpft. Bitte später erneut versuchen.",
+      "release_not_found": "Im gewählten Kanal wurde kein installierbares Release gefunden.",
+      "asset_not_found": "Dem Release fehlt eine erforderliche Datei.",
+      "checksum_mismatch": "Die Prüfsumme des heruntergeladenen Pakets stimmt nicht. Die Installation wurde abgebrochen.",
+      "integrity_error": "Die Integritätsprüfung des Pakets ist fehlgeschlagen. Die Installation wurde abgebrochen.",
+      "unknown": "Unerwarteter Fehler: {error}",
+      "unsupported_installation": "Die vorhandene Installation entspricht keinem geprüften Ausgangsstand."
+    },
+    "abort": {
+      "already_configured": "Das Bootstrap ist bereits eingerichtet.",
+      "reauth_successful": "Der Token wurde erneuert.",
+      "restore_needed": "Nicht neu starten: Die erhaltene Sicherung muss geprüft werden.",
+      "reconfigure_successful": "Der neue Updatezugang wurde geprüft und gespeichert."
+    }
+  },
+  "selector": {
+    "channel": {
+      "options": {
+        "stable": "Stable",
+        "beta": "Closed Beta"
+      }
+    }
+  },
+  "issues": {
+    "restart_required": {
+      "title": "Neustart erforderlich",
+      "fix_flow": {
+        "step": {
+          "confirm_restart": {
+            "title": "Neustart erforderlich",
+            "description": "Die private Lüftungsassistent-Integration {version} wurde installiert. Home Assistant muss neu gestartet werden, damit sie geladen wird. Danach kann Lüftungsassistent unter Geräte und Dienste eingerichtet werden."
+          }
+        }
+      }
+    },
+    "handover_pending": {
+      "title": "Lüftungsassistent einrichten",
+      "description": "Die private Lüftungsassistent-Integration {version} liegt bereit, ist aber noch nicht eingerichtet. Bitte unter Einstellungen, Geräte und Dienste die Integration Lüftungsassistent hinzufügen. Der bereits eingegebene Token wird dabei automatisch übernommen; anschliessend entfernt das Bootstrap seine Tokenkopie."
+    }
+  }
+}

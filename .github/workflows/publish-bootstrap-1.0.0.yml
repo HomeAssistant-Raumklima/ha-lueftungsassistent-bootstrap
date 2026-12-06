@@ -1,0 +1,52 @@
+name: Publish Bootstrap 1.0.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-bootstrap-1.0.0.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: bootstrap-1.0.0
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('custom_components')
+          assert sorted(p.name for p in root.iterdir()) == ['lueftungsassistent_bootstrap']
+          manifest = json.loads((root / 'lueftungsassistent_bootstrap/manifest.json').read_text())
+          assert manifest['domain'] == 'lueftungsassistent_bootstrap'
+          assert manifest['version'] == '1.0.0'
+          assert manifest['config_flow'] is True
+          assert json.loads(pathlib.Path('hacs.json').read_text())['homeassistant'] == '2026.2.0'
+          for path in root.rglob('*.json'):
+              json.loads(path.read_text())
+          PY
+          python3 -m compileall -q custom_components
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish only the public Bootstrap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "HomeAssistant-Raumklima/ha-lueftungsassistent-bootstrap"
+          if gh release view 1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Bootstrap 1.0.0 already exists; not modifying it."
+            exit 0
+          fi
+          gh release create 1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "HA Lüftungsassistent Bootstrap 1.0.0" \
+            --notes "Erste reguläre HACS-Version. Lädt ausschließlich freigegebene Pakete aus der privaten Lüftungsassistent-Distribution. Der Bootstrap und das private Produkt haben getrennte Versionsnummern."
