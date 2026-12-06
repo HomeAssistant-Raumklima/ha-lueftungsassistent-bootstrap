@@ -1,13 +1,17 @@
 # HA Lüftungsassistent Bootstrap
 
-Der Bootstrap wird als benutzerdefiniertes HACS-Repository (Kategorie **Integration**)
-installiert. Er enthält keine Lüftungslogik, privaten Releasepakete oder Zugangsdaten.
+![Lüftungsassistent](custom_components/lueftungsassistent_bootstrap/brand/logo.png)
+
+Der Bootstrap wird als benutzerdefiniertes Repository (Kategorie **Integration**)
+installiert. Seit Home Assistant 2026.11 geht das über den Marketplace, vorher über HACS. Er enthält keine Lüftungslogik, privaten Releasepakete oder Zugangsdaten.
 Seine Home-Assistant-Oberfläche und die Tokenübergabe basieren auf dem
 [Klimastatistik-Bootstrap](https://github.com/HomeAssistant-Klimastatistik/ha-klimastatistik-bootstrap).
 
-1. In HACS unter **Benutzerdefinierte Repositorys** das Repository
-   `https://github.com/HomeAssistant-Raumklima/ha-lueftungsassistent-bootstrap` hinzufügen,
-   Bootstrap herunterladen und Home Assistant neu starten.
+1. In Home Assistant unter **Einstellungen → Marketplace → Aus Link hinzufügen** das Repository
+   `https://github.com/HomeAssistant-Raumklima/ha-lueftungsassistent-bootstrap` hinzufügen
+   und **HA Lüftungsassistent Bootstrap** installieren. Auf älteren HA-Versionen in HACS
+   **Benutzerdefinierte Repositorys → Integration** wählen. Dann Home Assistant neu starten.
+   [Repository direkt in Home Assistant öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=HomeAssistant-Raumklima&repository=ha-lueftungsassistent-bootstrap&category=integration).
 2. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** den
    **HA Lüftungsassistent Bootstrap** auswählen. Einen Fine-grained GitHub-Token
    mit **Contents: Read-only** ausschließlich für das private Repository

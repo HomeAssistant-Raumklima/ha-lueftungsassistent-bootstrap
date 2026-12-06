@@ -10,7 +10,7 @@ from typing import Final
 
 DOMAIN: Final = "lueftungsassistent_bootstrap"
 NAME: Final = "HA Lüftungsassistent Bootstrap"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 #: Domain der privaten Hauptintegration, die installiert wird.
 PRODUCT_DOMAIN: Final = "lueftungsassistent"
